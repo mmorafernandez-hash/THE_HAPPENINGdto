@@ -2,30 +2,23 @@ package es.safareyes.the_happening.modelo;
 
 import jakarta.persistence.*;
 import lombok.*;
-import java.util.List;
 
 @Entity
-@Table(name = "lugar", schema="the_happening")
+@Table(name = "lugares")
 @Getter
 @Setter
-@EqualsAndHashCode
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString(exclude = "eventos")
+@Builder
 public class Lugar {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
-    private Integer id;
+    private Long id;
 
-    @Column(name = "nombre", nullable = false, length = 250)
+    @Column(nullable = false, unique = true, length = 250)
     private String nombre;
 
-    @Column(name = "aforo_max")
-    private Integer aforomax;
-
-   // @OneToMany(mappedBy = "lugar", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-   // private List<Evento> eventos;
-
+    @Column(name = "aforo_maximo", nullable = false)
+    private Integer aforoMaximo;
 }

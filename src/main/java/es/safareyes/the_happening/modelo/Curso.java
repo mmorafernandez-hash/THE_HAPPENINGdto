@@ -1,38 +1,36 @@
 package es.safareyes.the_happening.modelo;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.HashSet;
 import java.util.Set;
 
+@Entity
+@Table(name = "cursos")
 @Getter
 @Setter
-@Entity
-@Table(name = "curso")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Curso {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
-    private String nombre;
-    private String promocion;
+    @Column(nullable = false, unique = true)
+    private String nombre; // Ej: "2º Bachillerato"
 
-    @ManyToMany(mappedBy = "cursos")
+    private String promocion; // Opcional (ej: "2025/2026")
+
+    // Un curso tiene muchos usuarios (estudiantes)
+    @OneToMany(mappedBy = "curso", fetch = FetchType.LAZY)
+    @Builder.Default
     private Set<Usuario> usuarios = new HashSet<>();
 
-
-    @ManyToMany
-    @JoinTable(
-        name = "curso_evento",
-         joinColumns = @JoinColumn(name = "curso_id"),
-        inverseJoinColumns = @JoinColumn(name = "evento_id")
-    )
+    // Lado inverso de la relación N:M con Eventos
+    @ManyToMany(mappedBy = "cursos", fetch = FetchType.LAZY)
+    @Builder.Default
     private Set<Evento> eventos = new HashSet<>();
-
-
-    @OneToMany(mappedBy = "curso")
-    private Set<Foto> fotos = new HashSet<>();
 }

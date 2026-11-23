@@ -1,74 +1,78 @@
 package es.safareyes.the_happening.modelo;
 
+import es.safareyes.the_happening.modelo.enums.EstadoEvento;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
+@Entity
+@Table(name = "eventos")
 @Getter
 @Setter
-@Entity
-@Table(name = "evento")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Evento {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
+    @Column(nullable = false)
     private String titulo;
+
+    @Column(columnDefinition = "TEXT")
     private String descripcion;
 
-    @Column(name = "fecha_inicio")
-    private LocalDateTime fechaInicio;
+    @Column(columnDefinition = "TEXT")
+    private String requisitos;
 
-    @Column(name = "fecha_fin")
-    private LocalDateTime fechaFin;
+    @Column(name = "fecha_inicio", nullable = false)
+    private LocalDateTime inicio;
+
+    @Column(name = "fecha_fin", nullable = false)
+    private LocalDateTime fin;
 
     @Column(name = "fecha_limite")
-    private LocalDateTime fechaLimite;
+    private LocalDateTime fechaLimiteInscripcion;
 
-    private String estado;
+    private Integer aforo;
 
-    // ---------- RELACIONES ----------
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private EstadoEvento estado;
 
-    @ManyToOne
-    @JoinColumn(name = "categoria_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
 
-    @ManyToOne
-    @JoinColumn(name = "lugar_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "lugar_id", nullable = false)
     private Lugar lugar;
 
-    @ManyToOne
-    @JoinColumn(name = "usuario_organizador_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "creador_id", nullable = false)
     private Usuario organizador;
 
-    // Tabla evento_requisito (dueño: Evento)
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
-            name = "evento_requisito",
+            name = "eventos_cursos",
             joinColumns = @JoinColumn(name = "evento_id"),
-            inverseJoinColumns = @JoinColumn(name = "requisito_id")
+            inverseJoinColumns = @JoinColumn(name = "curso_id")
     )
-    private Set<Requisito> requisitos = new HashSet<>();
-
-
-    @ManyToMany(mappedBy = "eventos")
+    @Builder.Default
     private Set<Curso> cursos = new HashSet<>();
 
-    @OneToMany(mappedBy = "evento")
+    // ---------- RELACIONES INVERSAS (Colecciones asociadas) ----------
+
+    @OneToMany(mappedBy = "evento", fetch = FetchType.LAZY)
+    @Builder.Default
     private Set<Inscripcion> inscripciones = new HashSet<>();
 
-    @OneToMany(mappedBy = "evento")
+    @OneToMany(mappedBy = "evento", fetch = FetchType.LAZY)
+    @Builder.Default
     private Set<Publicacion> publicaciones = new HashSet<>();
-
-
-    @OneToMany(mappedBy = "evento")
-    private Set<Foto> fotos = new HashSet<>();
-
-    @OneToMany(mappedBy = "evento")
-    private Set<Notificacion> notificaciones = new HashSet<>();
 }

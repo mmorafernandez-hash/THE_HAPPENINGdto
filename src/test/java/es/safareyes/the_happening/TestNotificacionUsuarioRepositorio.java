@@ -1,7 +1,5 @@
 package es.safareyes.the_happening;
 
-import es.safareyes.the_happening.modelo.NotificacionUsuario;
-import es.safareyes.the_happening.repositorios.INotificacionUsuarioRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;

@@ -1,31 +1,41 @@
 package es.safareyes.the_happening.modelo;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Set;
 
+@Entity
+@Table(name = "notificaciones")
 @Getter
 @Setter
-@Entity
-@Table(name = "notificacion")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Notificacion {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario destinatario;
+
+    @Column(nullable = false)
+    private String tipo;
+
+    @Column(nullable = false)
     private String mensaje;
 
-    private LocalDateTime fecha;
+    private String recurso;
 
-    @ManyToOne
-    @JoinColumn(name = "evento_id")
-    private Evento evento;
+    @Column(name = "recurso_id")
+    private Long recursoId;
 
-    @OneToMany(mappedBy = "notificacion")
-    private Set<NotificacionUsuario> notificacionesUsuario = new HashSet<>();
+    @Builder.Default
+    private Boolean leida = false;
+
+    @Column(name = "creada_en", nullable = false)
+    private LocalDateTime creadaEn;
 }

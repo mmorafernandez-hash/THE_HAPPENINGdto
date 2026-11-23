@@ -1,35 +1,37 @@
 package es.safareyes.the_happening.modelo;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "fotos_publicacion")
 @Getter
 @Setter
-@Entity
-@Table(name = "foto")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Foto {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Long id;
 
-    private String foto;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "publicacion_id", nullable = false)
+    private Publicacion publicacion;
 
-    @Column(name = "fecha_publicacion")
-    private LocalDateTime fechaPublicacion;
+    @Column(name = "clave_disco", nullable = false)
+    private String claveDisco;
 
-    @ManyToOne
-    @JoinColumn(name = "curso_id")
-    private Curso curso;
+    @Column(name = "nombre_original")
+    private String nombreOriginal;
 
-    @ManyToOne
-    @JoinColumn(name = "usuario_id")
-    private Usuario usuario;
+    private String tipo;
+    private Long tamano;
+    private Integer orden;
 
-    @ManyToOne
-    @JoinColumn(name = "evento_id")
-    private Evento evento;
+    @Column(name = "creado_en", nullable = false)
+    private LocalDateTime creadoEn;
 }

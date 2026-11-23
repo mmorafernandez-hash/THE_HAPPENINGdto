@@ -1,59 +1,46 @@
 package es.safareyes.the_happening.modelo;
 
+import es.safareyes.the_happening.modelo.enums.Rol;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Set;
 
+@Entity
+@Table(name = "usuarios")
 @Getter
 @Setter
-@Entity
-@Table(name = "usuario")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String nombre;
+
     private String apellidos;
+
+    @Column(nullable = false, unique = true)
     private String username;
+
+    @Column(nullable = false, unique = true)
     private String email;
+
+    @Column(nullable = false)
     private String password;
-    private String rol;
 
-    @Column(name = "fecha_nacimiento")
-    private LocalDateTime fechaNacimiento;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Rol rol;
 
-    @Column(name = "fecha_inscripcion")
-    private LocalDateTime fechaInscripcion;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "curso_id")
+    private Curso curso;
 
-    // ---------- RELACIONES (descomentar al crear cada clase) ----------
-
-    @OneToMany(mappedBy = "organizador")
-    private Set<Evento> eventosOrganizados = new HashSet<>();
-
-    @OneToMany(mappedBy = "usuario")
-    private Set<Inscripcion> inscripciones = new HashSet<>();
-
-    @OneToMany(mappedBy = "usuario")
-    private Set<Publicacion> publicaciones = new HashSet<>();
-
-    @OneToMany(mappedBy = "usuario")
-    private Set<Foto> fotos = new HashSet<>();
-
-    @OneToMany(mappedBy = "usuario")
-    private Set<NotificacionUsuario> notificaciones = new HashSet<>();
-
-    @ManyToMany
-    @JoinTable(
-        name = "curso_usuario",
-        joinColumns = @JoinColumn(name = "usuario_id"),
-        inverseJoinColumns = @JoinColumn(name = "curso_id")
-    )
-    private Set<Curso> cursos = new HashSet<>();
+    @Column(name = "creado_en")
+    private LocalDateTime creadoEn;
 }
