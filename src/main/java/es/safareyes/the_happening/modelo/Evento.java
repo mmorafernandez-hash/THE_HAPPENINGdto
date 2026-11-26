@@ -9,7 +9,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@Table(name = "eventos")
+@Table(name = "evento")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -27,7 +27,7 @@ public class Evento {
     @Column(columnDefinition = "TEXT")
     private String descripcion;
 
-    @Column(columnDefinition = "TEXT")
+    @Transient
     private String requisitos;
 
     @Column(name = "fecha_inicio", nullable = false)
@@ -39,6 +39,7 @@ public class Evento {
     @Column(name = "fecha_limite")
     private LocalDateTime fechaLimiteInscripcion;
 
+    @Transient
     private Integer aforo;
 
     @Enumerated(EnumType.STRING)
@@ -54,12 +55,12 @@ public class Evento {
     private Lugar lugar;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "creador_id", nullable = false)
+    @JoinColumn(name = "usuario_organizador_id", nullable = false)
     private Usuario organizador;
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
-            name = "eventos_cursos",
+            name = "curso_evento",
             joinColumns = @JoinColumn(name = "evento_id"),
             inverseJoinColumns = @JoinColumn(name = "curso_id")
     )

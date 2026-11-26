@@ -6,7 +6,7 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "publicaciones")
+@Table(name = "publicacion")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -26,9 +26,9 @@ public class Publicacion {
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario autor;
 
-    @Column(columnDefinition = "TEXT", nullable = false)
+    @Transient
     private String texto;
 
-    @Column(nullable = false)
+    @Transient
     private LocalDateTime fecha;
 }

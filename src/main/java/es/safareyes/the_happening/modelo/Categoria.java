@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "categorias")
+@Table(name = "categoria")
 @Getter
 @Setter
 @NoArgsConstructor

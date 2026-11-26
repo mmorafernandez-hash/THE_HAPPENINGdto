@@ -7,7 +7,7 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "usuarios")
+@Table(name = "usuario")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -41,6 +41,6 @@ public class Usuario {
     @JoinColumn(name = "curso_id")
     private Curso curso;
 
-    @Column(name = "creado_en")
+    @Column(name = "fecha_inscripcion")
     private LocalDateTime creadoEn;
 }

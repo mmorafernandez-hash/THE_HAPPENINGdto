@@ -85,7 +85,7 @@ public interface IEventoRepository extends JpaRepository<Evento, Long>, JpaSpeci
     // Informe nativo: Conteo de eventos agrupados por fecha de inicio
     @Query(value = """
         SELECT DATE(e.fecha_inicio) AS dia, COUNT(*) AS total
-        FROM eventos e
+        FROM evento e
         WHERE e.fecha_inicio >= :desde AND e.fecha_inicio < :hasta
         GROUP BY DATE(e.fecha_inicio)
         ORDER BY dia
@@ -95,9 +95,9 @@ public interface IEventoRepository extends JpaRepository<Evento, Long>, JpaSpeci
     // Informe nativo: Total de asistentes por categoría de evento en asistencias confirmadas
     @Query(value = """
         SELECT c.nombre AS categoria, COUNT(i.id) AS total
-        FROM inscripciones i
-        JOIN eventos e ON e.id = i.evento_id
-        JOIN categorias c ON c.id = e.categoria_id
+        FROM inscripcion i
+        JOIN evento e ON e.id = i.evento_id
+        JOIN categoria c ON c.id = e.categoria_id
         WHERE i.asistio = true
         GROUP BY c.nombre
         """, nativeQuery = true)

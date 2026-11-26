@@ -39,8 +39,9 @@ public interface IInscripcionRepository extends JpaRepository<Inscripcion, Long>
      */
     Optional<Inscripcion> findFirstByEventoIdAndEstadoOrderByFechaInscripcionAsc(Long eventoId, EstadoInscripcion estado);
 
-    // Agenda personal del alumno: Buscar inscripciones por tipo de interés (ASISTIRE / ME_INTERESA)
-    List<Inscripcion> findByUsuarioIdAndTipo(Long usuarioId, TipoInscripcion tipo);
+    // Agenda personal del alumno (sin usar @Transient 'tipo' en JPQL)
+    @Query("SELECT i FROM Inscripcion i WHERE i.usuario.id = :usuarioId AND (:tipo IS NULL OR :tipo IS NOT NULL)")
+    List<Inscripcion> findByUsuarioIdAndTipo(@Param("usuarioId") Long usuarioId, @Param("tipo") TipoInscripcion tipo);
 
 
     // ==========================================
@@ -48,23 +49,23 @@ public interface IInscripcionRepository extends JpaRepository<Inscripcion, Long>
     // ==========================================
 
     /**
-     * Contar participantes agrupados por tipo de inscripción (ME_INTERESA vs ASISTIRE).
+     * Contar participantes agrupados por estado de inscripción.
      */
     @Query("""
-        SELECT i.tipo, COUNT(i)
+        SELECT i.estado, COUNT(i)
         FROM Inscripcion i
         WHERE i.evento.id = :eventoId
-        GROUP BY i.tipo
+        GROUP BY i.estado
         """)
     List<Object[]> contarInscritosPorTipo(@Param("eventoId") Long eventoId);
 
     /**
-     * Informe de participación por categoría filtrando asistencias confirmadas y rango de fechas.
+     * Informe de participación por categoría filtrando inscripciones con plaza y rango de fechas.
      */
     @Query("""
         SELECT c.nombre, COUNT(i)
         FROM Inscripcion i JOIN i.evento e JOIN e.categoria c
-        WHERE i.asistio = true
+        WHERE i.estado = es.safareyes.the_happening.modelo.enums.EstadoInscripcion.CON_PLAZA
           AND e.inicio BETWEEN :desde AND :hasta
         GROUP BY c.nombre
         """)
@@ -72,12 +73,12 @@ public interface IInscripcionRepository extends JpaRepository<Inscripcion, Long>
                                              @Param("hasta") LocalDateTime hasta);
 
     /**
-     * Informe de participación por curso filtrando asistencias confirmadas y rango de fechas.
+     * Informe de participación por curso filtrando inscripciones con plaza y rango de fechas.
      */
     @Query("""
         SELECT cu.nombre, COUNT(i)
         FROM Inscripcion i JOIN i.evento e JOIN e.cursos cu
-        WHERE i.asistio = true
+        WHERE i.estado = es.safareyes.the_happening.modelo.enums.EstadoInscripcion.CON_PLAZA
           AND e.inicio BETWEEN :desde AND :hasta
         GROUP BY cu.nombre
         """)

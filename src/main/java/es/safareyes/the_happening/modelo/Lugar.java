@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "lugares")
+@Table(name = "lugar")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -19,6 +19,6 @@ public class Lugar {
     @Column(nullable = false, unique = true, length = 250)
     private String nombre;
 
-    @Column(name = "aforo_maximo", nullable = false)
+    @Column(name = "aforo_max", nullable = false)
     private Integer aforoMaximo;
 }

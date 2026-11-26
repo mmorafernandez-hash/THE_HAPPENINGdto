@@ -6,7 +6,7 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "fotos_publicacion")
+@Table(name = "foto")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -19,19 +19,24 @@ public class Foto {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "publicacion_id", nullable = false)
+    @JoinColumn(name = "id_publicacion")
     private Publicacion publicacion;
 
-    @Column(name = "clave_disco", nullable = false)
+    @Column(name = "foto", nullable = false)
     private String claveDisco;
 
     @Column(name = "nombre_original")
     private String nombreOriginal;
 
+    @Column(name = "tipo")
     private String tipo;
+
+    @Column(name = "tamano")
     private Long tamano;
+
+    @Column(name = "orden")
     private Integer orden;
 
-    @Column(name = "creado_en", nullable = false)
+    @Column(name = "fecha_publicacion", nullable = false)
     private LocalDateTime creadoEn;
 }

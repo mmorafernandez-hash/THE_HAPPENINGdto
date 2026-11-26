@@ -17,10 +17,10 @@ public interface IPublicacionRepository extends JpaRepository<Publicacion, Long>
     /**
      * Endpoint 15: GET /eventos/{id}/publicaciones
      * Carga en una sola consulta SQL las publicaciones de un evento junto con su autor,
-     * ordenadas cronológicamente de la más reciente a la más antigua.
+     * ordenadas por ID descendente (de la más reciente a la más antigua).
      */
     @EntityGraph(attributePaths = {"autor"})
-    List<Publicacion> findByEventoIdOrderByFechaDesc(Long eventoId);
+    List<Publicacion> findByEventoIdOrderByIdDesc(Long eventoId);
 
     // Búsqueda básica de publicaciones por ID de evento
     List<Publicacion> findByEventoId(Long eventoId);

@@ -104,7 +104,7 @@ public class PublicacionServiceImpl implements PublicacionService {
             throw new RecursoNoEncontradoException("Evento no encontrado con id: " + eventoId);
         }
 
-        return publicacionRepository.findByEventoIdOrderByFechaDesc(eventoId)
+        return publicacionRepository.findByEventoIdOrderByIdDesc(eventoId)
                 .stream()
                 .map(this::mapearAResponse)
                 .toList();

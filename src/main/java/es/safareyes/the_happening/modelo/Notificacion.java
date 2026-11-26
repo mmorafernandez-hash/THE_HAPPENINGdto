@@ -6,7 +6,7 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "notificaciones")
+@Table(name = "notificacion")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -18,24 +18,25 @@ public class Notificacion {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "usuario_id", nullable = false)
+    @Transient
     private Usuario destinatario;
 
-    @Column(nullable = false)
+    @Transient
     private String tipo;
 
     @Column(nullable = false)
     private String mensaje;
 
+    @Transient
     private String recurso;
 
-    @Column(name = "recurso_id")
+    @Transient
     private Long recursoId;
 
+    @Transient
     @Builder.Default
     private Boolean leida = false;
 
-    @Column(name = "creada_en", nullable = false)
+    @Column(name = "fecha", nullable = false)
     private LocalDateTime creadaEn;
 }

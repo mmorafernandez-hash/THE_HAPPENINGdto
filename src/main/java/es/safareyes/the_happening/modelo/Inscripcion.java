@@ -8,7 +8,7 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "inscripciones", uniqueConstraints = {
+@Table(name = "inscripcion", uniqueConstraints = {
         @UniqueConstraint(columnNames = {"usuario_id", "evento_id"})
 })
 @Getter
@@ -30,20 +30,20 @@ public class Inscripcion {
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "tipo_inscripcion", nullable = false)
+    @Transient
     private TipoInscripcion tipo;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "estado_inscripcion", nullable = false)
+    @Column(name = "estado", nullable = false)
     private EstadoInscripcion estado;
 
-    @Column(name = "posicion_espera")
+    @Transient
     private Integer posicionEspera;
 
+    @Transient
     @Builder.Default
     private Boolean asistio = false;
 
-    @Column(name = "fecha_inscripcion", nullable = false)
+    @Column(name = "fecha", nullable = false)
     private LocalDateTime fechaInscripcion;
 }
