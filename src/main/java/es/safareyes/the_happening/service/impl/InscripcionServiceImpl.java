@@ -138,6 +138,7 @@ public class InscripcionServiceImpl implements InscripcionService {
         Evento evento = eventoRepository.findById(eventoId)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Evento no encontrado con id: " + eventoId));
 
+        // RN-08: Solo el organizador del evento o un administrador pasa lista
         if (!esAdmin && !evento.getOrganizador().getId().equals(usuarioSolicitanteId)) {
             throw new AccesoDenegadoException("Solo el organizador del evento o un administrador puede pasar lista");
         }
@@ -147,6 +148,11 @@ public class InscripcionServiceImpl implements InscripcionService {
 
         if (!inscripcion.getEvento().getId().equals(eventoId)) {
             throw new ReglaNegocioException("La inscripción no pertenece al evento indicado");
+        }
+
+        // RN-08: Solo de inscripciones con plaza
+        if (inscripcion.getEstado() != EstadoInscripcion.CON_PLAZA) {
+            throw new ReglaNegocioException("Solo se puede registrar asistencia de inscripciones con plaza (CON_PLAZA)");
         }
 
         inscripcion.setAsistio(asistio);

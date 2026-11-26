@@ -12,6 +12,7 @@ import es.safareyes.the_happening.modelo.Usuario;
 import es.safareyes.the_happening.modelo.enums.EstadoEvento;
 import es.safareyes.the_happening.repositorios.IEventoRepository;
 import es.safareyes.the_happening.repositorios.IFotoRepository;
+import es.safareyes.the_happening.repositorios.IInscripcionRepository;
 import es.safareyes.the_happening.repositorios.IPublicacionRepository;
 import es.safareyes.the_happening.repositorios.IUsuarioRepository;
 import es.safareyes.the_happening.service.PublicacionService;
@@ -34,6 +35,7 @@ public class PublicacionServiceImpl implements PublicacionService {
     private final IFotoRepository fotoRepository;
     private final IEventoRepository eventoRepository;
     private final IUsuarioRepository usuarioRepository;
+    private final IInscripcionRepository inscripcionRepository;
 
     @Override
     @Transactional
@@ -44,13 +46,28 @@ public class PublicacionServiceImpl implements PublicacionService {
         Usuario autor = usuarioRepository.findById(usuarioId)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Usuario no encontrado con id: " + usuarioId));
 
-        // Solo el organizador del evento o un administrador puede publicar resultados/crónicas
-        if (!esAdmin && !evento.getOrganizador().getId().equals(usuarioId)) {
-            throw new AccesoDenegadoException("Solo el organizador del evento o un administrador puede crear publicaciones");
+        // RN-09: Solo se publican resultados en eventos FINALIZADO
+        if (evento.getEstado() != EstadoEvento.FINALIZADO) {
+            throw new ReglaNegocioException("Solo se pueden publicar resultados en eventos FINALIZADO");
         }
 
-        if (evento.getEstado() == EstadoEvento.BORRADOR || evento.getEstado() == EstadoEvento.CANCELADO) {
-            throw new ReglaNegocioException("No se pueden añadir publicaciones a un evento en estado " + evento.getEstado());
+        // RN-09: Solo organizador, admin o estudiante con asistencia confirmada
+        boolean esOrganizador = evento.getOrganizador().getId().equals(usuarioId);
+        boolean tieneAsistenciaConfirmada = inscripcionRepository.findByUsuarioIdAndEventoId(usuarioId, eventoId)
+                .map(i -> Boolean.TRUE.equals(i.getAsistio()))
+                .orElse(false);
+
+        if (!esAdmin && !esOrganizador && !tieneAsistenciaConfirmada) {
+            throw new AccesoDenegadoException("Solo el organizador o asistentes confirmados pueden publicar resultados");
+        }
+
+        // RN-09: Texto de 1 a 2.000 caracteres y hasta 10 fotos
+        String texto = dto.contenido() != null ? dto.contenido().trim() : "";
+        if (texto.isEmpty() || texto.length() > 2000) {
+            throw new ReglaNegocioException("El texto de la publicación debe tener entre 1 y 2.000 caracteres");
+        }
+        if (dto.urlsFotos() != null && dto.urlsFotos().size() > 10) {
+            throw new ReglaNegocioException("Una publicación no puede tener más de 10 fotos");
         }
 
         LocalDateTime ahora = LocalDateTime.now();
@@ -58,7 +75,7 @@ public class PublicacionServiceImpl implements PublicacionService {
         Publicacion publicacion = Publicacion.builder()
                 .evento(evento)
                 .autor(autor)
-                .texto(dto.contenido())
+                .texto(texto)
                 .fecha(ahora)
                 .build();
 

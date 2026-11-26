@@ -53,9 +53,9 @@ public interface IEventoRepository extends JpaRepository<Evento, Long>, JpaSpeci
     // ==========================================
 
     /**
-     * RN-01: Comprueba si existe solapamiento de horarios en un lugar.
-     * Retorna true si hay algún evento activo (no cancelado) que se solape con el intervalo dado.
-     * Soporta creación (:id IS NULL) y edición (:id != e.id).
+     - RN-01: Comprueba si existe solapamiento de horarios en un lugar.
+     - Retorna true si hay algún evento activo (no cancelado) que se solape con el intervalo dado.
+     - Soporta creación (:id IS NULL) y edición (:id != e.id).
      */
     @Query("SELECT COUNT(e) > 0 FROM Evento e WHERE e.lugar.id = :lugarId " +
             "AND e.estado <> es.safareyes.the_happening.modelo.enums.EstadoEvento.CANCELADO " +
@@ -67,7 +67,7 @@ public interface IEventoRepository extends JpaRepository<Evento, Long>, JpaSpeci
                                     @Param("id") Long id);
 
     /**
-     * RN-03: Eventos visibles para un curso específico o abiertos a todos los cursos (lista vacía).
+     - RN-03: Eventos visibles para un curso específico o abiertos a todos los cursos (lista vacía).
      */
     @Query("SELECT DISTINCT e FROM Evento e LEFT JOIN e.cursos c " +
             "WHERE e.estado = :estado AND (c.id = :cursoId OR SIZE(e.cursos) = 0)")
@@ -92,13 +92,13 @@ public interface IEventoRepository extends JpaRepository<Evento, Long>, JpaSpeci
         """, nativeQuery = true)
     List<Object[]> eventosPorDia(@Param("desde") LocalDateTime desde, @Param("hasta") LocalDateTime hasta);
 
-    // Informe nativo: Total de asistentes por categoría de evento en asistencias confirmadas
+    // Informe nativo: Total de asistentes por categoría de evento en inscripciones confirmadas
     @Query(value = """
         SELECT c.nombre AS categoria, COUNT(i.id) AS total
         FROM inscripcion i
         JOIN evento e ON e.id = i.evento_id
         JOIN categoria c ON c.id = e.categoria_id
-        WHERE i.asistio = true
+        WHERE i.estado IN ('CON_PLAZA', 'CONFIRMADA')
         GROUP BY c.nombre
         """, nativeQuery = true)
     List<Object[]> participacionNativaPorCategoria();
@@ -109,7 +109,7 @@ public interface IEventoRepository extends JpaRepository<Evento, Long>, JpaSpeci
     // ==========================================
 
     /**
-     * Tarea programada / Scheduler: Marca como FINALIZADO los eventos cuya fecha fin ya haya pasado.
+     - Tarea programada / Scheduler: Marca como FINALIZADO los eventos cuya fecha fin ya haya pasado.
      */
     @Modifying(clearAutomatically = true)
     @Query("UPDATE Evento e SET e.estado = es.safareyes.the_happening.modelo.enums.EstadoEvento.FINALIZADO " +
@@ -137,13 +137,13 @@ public interface IEventoRepository extends JpaRepository<Evento, Long>, JpaSpeci
     // ==========================================
 
     /**
-     * Carga en un solo JOIN el evento junto con su Lugar, Categoría y la lista de Cursos asociados.
+     - Carga en un solo JOIN el evento junto con su Lugar, Categoría y la lista de Cursos asociados.
      */
     @EntityGraph(attributePaths = {"lugar", "categoria", "cursos"})
     Optional<Evento> findWithDetallesById(Long id);
 
     /**
-     * Carga el evento junto con sus Publicaciones asociadas.
+     - Carga el evento junto con sus Publicaciones asociadas.
      */
     @EntityGraph(attributePaths = {"publicaciones"})
     Optional<Evento> findConPublicacionesById(Long id);

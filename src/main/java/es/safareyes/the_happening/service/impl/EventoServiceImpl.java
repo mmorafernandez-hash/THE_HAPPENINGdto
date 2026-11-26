@@ -15,6 +15,8 @@ import es.safareyes.the_happening.modelo.Evento;
 import es.safareyes.the_happening.modelo.Lugar;
 import es.safareyes.the_happening.modelo.Usuario;
 import es.safareyes.the_happening.modelo.enums.EstadoEvento;
+import es.safareyes.the_happening.modelo.enums.EstadoInscripcion;
+import es.safareyes.the_happening.modelo.enums.TipoInscripcion;
 import es.safareyes.the_happening.repositorios.ICategoriaRepository;
 import es.safareyes.the_happening.repositorios.ICursoRepository;
 import es.safareyes.the_happening.repositorios.IEventoRepository;
@@ -263,10 +265,15 @@ public class EventoServiceImpl implements EventoService {
     private EventoDetalleResponseDTO mapearDetalleConContadores(Evento evento) {
         EventoDetalleResponseDTO base = eventoMapper.toDetalleDTO(evento);
         long confirmados = evento.getInscripciones() != null
-                ? evento.getInscripciones().stream().filter(i -> "CONFIRMADA".equalsIgnoreCase(i.getEstado().name())).count()
+                ? evento.getInscripciones().stream()
+                .filter(i -> i.getTipo() == TipoInscripcion.ASISTIRE
+                        && (i.getEstado() == EstadoInscripcion.CON_PLAZA || i.getEstado() == EstadoInscripcion.CONFIRMADA))
+                .count()
                 : 0L;
         long interesados = evento.getInscripciones() != null
-                ? evento.getInscripciones().stream().filter(i -> "INTERESADO".equalsIgnoreCase(i.getEstado().name())).count()
+                ? evento.getInscripciones().stream()
+                .filter(i -> i.getTipo() == TipoInscripcion.ME_INTERESA)
+                .count()
                 : 0L;
 
         return new EventoDetalleResponseDTO(
@@ -291,7 +298,10 @@ public class EventoServiceImpl implements EventoService {
     private EventoResumenResponseDTO mapearResumenConContadores(Evento evento) {
         EventoResumenResponseDTO base = eventoMapper.toResumenDTO(evento);
         long confirmados = evento.getInscripciones() != null
-                ? evento.getInscripciones().stream().filter(i -> "CONFIRMADA".equalsIgnoreCase(i.getEstado().name())).count()
+                ? evento.getInscripciones().stream()
+                .filter(i -> i.getTipo() == TipoInscripcion.ASISTIRE
+                        && (i.getEstado() == EstadoInscripcion.CON_PLAZA || i.getEstado() == EstadoInscripcion.CONFIRMADA))
+                .count()
                 : 0L;
 
         return new EventoResumenResponseDTO(

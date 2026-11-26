@@ -18,22 +18,22 @@ public class Notificacion {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Transient
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "destinatario_id", nullable = false)
     private Usuario destinatario;
 
-    @Transient
+    @Column(nullable = false)
     private String tipo;
 
     @Column(nullable = false)
     private String mensaje;
 
-    @Transient
     private String recurso;
 
-    @Transient
+    @Column(name = "recurso_id")
     private Long recursoId;
 
-    @Transient
+    @Column(nullable = false)
     @Builder.Default
     private Boolean leida = false;
 

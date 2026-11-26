@@ -4,5 +4,7 @@ public enum EstadoEvento {
     BORRADOR,
     PUBLICADO,
     FINALIZADO,
-    CANCELADO
+    CANCELADO,
+    ABIERTO,
+    PROGRAMADO
 }
