@@ -20,7 +20,7 @@ public interface IPublicacionRepository extends JpaRepository<Publicacion, Long>
      * ordenadas cronológicamente de la más reciente a la más antigua.
      */
     @EntityGraph(attributePaths = {"autor"})
-    List<Publicacion> findByEventoIdOrderByFechaCreacionDesc(Long eventoId);
+    List<Publicacion> findByEventoIdOrderByFechaDesc(Long eventoId);
 
     // Búsqueda básica de publicaciones por ID de evento
     List<Publicacion> findByEventoId(Long eventoId);

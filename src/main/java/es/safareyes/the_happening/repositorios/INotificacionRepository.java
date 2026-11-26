@@ -29,5 +29,5 @@ public interface INotificacionRepository extends JpaRepository<Notificacion, Lon
     Page<Notificacion> findByDestinatarioIdAndLeida(Long destinatarioId, Boolean leida, Pageable pageable);
 
     // Obtener todas las notificaciones de un usuario ordenadas por fecha de creación descendente (paginado)
-    Page<Notificacion> findByDestinatarioIdOrderByFechaCreacionDesc(Long destinatarioId, Pageable pageable);
+    Page<Notificacion> findByDestinatarioIdOrderByCreadaEnDesc(Long destinatarioId, Pageable pageable);
 }

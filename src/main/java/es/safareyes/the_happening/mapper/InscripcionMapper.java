@@ -14,7 +14,7 @@ public interface InscripcionMapper {
     @Mapping(target = "eventoTitulo", source = "evento.titulo")
     @Mapping(target = "usuarioId", source = "usuario.id")
     @Mapping(target = "usuarioNombre", source = "usuario.nombre")
-    @Mapping(target = "cursoNombre", source = "usuario.curso.nombre")
+    @Mapping(target = "usuarioEmail", source = "usuario.email")
     InscripcionResponseDTO toResponseDTO(Inscripcion inscripcion);
 
     List<InscripcionResponseDTO> toResponseDTOList(List<Inscripcion> inscripciones);
