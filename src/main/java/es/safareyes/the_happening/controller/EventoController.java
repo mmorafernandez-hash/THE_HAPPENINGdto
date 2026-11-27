@@ -16,7 +16,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/eventos")
@@ -57,6 +60,13 @@ public class EventoController {
             @RequestParam Long usuarioId,
             @RequestParam(defaultValue = "false") boolean esAdmin) {
         return ResponseEntity.ok(eventoService.cancelar(id, motivo, usuarioId, esAdmin));
+    }
+
+    @GetMapping("/calendario")
+    public ResponseEntity obtenerCalendario(
+            @RequestParam int mes,
+            @RequestParam int anio) {
+        return ResponseEntity.ok(eventoService.obtenerCalendario(mes, anio));
     }
 
     @GetMapping("/{id}")

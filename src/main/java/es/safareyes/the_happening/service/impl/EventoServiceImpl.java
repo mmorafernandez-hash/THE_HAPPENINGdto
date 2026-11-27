@@ -34,11 +34,16 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -215,6 +220,27 @@ public class EventoServiceImpl implements EventoService {
         };
 
         return eventoRepository.findAll(spec, pageable).map(this::mapearResumenConContadores);
+    }
+
+    @Override
+    public Map<LocalDate, List<EventoResumenResponseDTO>> obtenerCalendario(int mes, int anio) {
+        YearMonth yearMonth = YearMonth.of(anio, mes);
+        LocalDateTime inicioMes = yearMonth.atDay(1).atStartOfDay();
+        LocalDateTime finMes = yearMonth.atEndOfMonth().atTime(23, 59, 59);
+
+        Specification<Evento> spec = (root, query, cb) -> cb.and(
+                cb.greaterThanOrEqualTo(root.get("inicio"), inicioMes),
+                cb.lessThanOrEqualTo(root.get("inicio"), finMes)
+        );
+
+        return eventoRepository.findAll(spec).stream()
+                .sorted((a, b) -> a.getInicio().compareTo(b.getInicio()))
+                .map(this::mapearResumenConContadores)
+                .collect(Collectors.groupingBy(
+                        dto -> dto.inicio().toLocalDate(),
+                        TreeMap::new,
+                        Collectors.toList()
+                ));
     }
 
     // ==========================================
