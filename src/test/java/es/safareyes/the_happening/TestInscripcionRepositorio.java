@@ -10,7 +10,6 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 
-import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -55,7 +54,8 @@ class TestInscripcionRepositorio {
     @Test // Q2 JPQL
     void jpqlInscritosPorTipo() {
         System.out.println(">>> Q2 inscritos del evento 1 por tipo:");
-        inscripcionRepository.contarInscritosPorTipo(1L).forEach(f -> System.out.println("   " + Arrays.toString(f)));
+        inscripcionRepository.contarInscritosPorTipo(1L)
+                .forEach(f -> System.out.println("   estado: " + f.getEstado() + " | total: " + f.getTotal()));
     }
 
     @Test // Q6 Paginación

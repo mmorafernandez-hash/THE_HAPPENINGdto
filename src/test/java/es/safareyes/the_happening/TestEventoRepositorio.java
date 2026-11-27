@@ -11,7 +11,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 
 import java.time.LocalDateTime;
-import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -72,13 +71,15 @@ class TestEventoRepositorio {
     @Test // Q3 Nativa
     void nativaEventosPorDia() {
         System.out.println(">>> Q3 eventos por día (DATE):");
-        eventoRepository.eventosPorDia(desde, hasta).forEach(f -> System.out.println("   " + Arrays.toString(f)));
+        eventoRepository.eventosPorDia(desde, hasta)
+                .forEach(f -> System.out.println("   día: " + f.getDia() + " | total: " + f.getTotal()));
     }
 
     @Test // Q3 Nativa
     void nativaParticipacion() {
         System.out.println(">>> Q3 participación por categoría:");
-        eventoRepository.participacionNativaPorCategoria().forEach(f -> System.out.println("   " + Arrays.toString(f)));
+        eventoRepository.participacionNativaPorCategoria()
+                .forEach(f -> System.out.println("   categoría: " + f.getCategoria() + " | total: " + f.getTotal()));
     }
 
     @Test // Q4 Modificación (@DataJpaTest hace rollback al terminar)

@@ -195,13 +195,30 @@ class ReglasNegocioServiceTest {
         when(inscripcionRepository.countByEventoIdAndEstado(1L, EstadoInscripcion.EN_ESPERA)).thenReturn(2L);
         when(inscripcionRepository.save(any(Inscripcion.class))).thenAnswer(inv -> {
             Inscripcion i = inv.getArgument(0);
+            i.setId(50L);
             assertEquals(EstadoInscripcion.EN_ESPERA, i.getEstado());
             assertEquals(3, i.getPosicionEspera());
             return i;
         });
-        when(inscripcionMapper.toResponseDTO(any(Inscripcion.class))).thenReturn(mock(InscripcionResponseDTO.class));
+        when(inscripcionMapper.toResponseDTO(any(Inscripcion.class))).thenAnswer(inv -> {
+            Inscripcion i = inv.getArgument(0);
+            return new InscripcionResponseDTO(
+                    i.getId(),
+                    20L,
+                    "Alumno",
+                    "alumno@safareyes.es",
+                    1L,
+                    "Evento",
+                    i.getTipo().name(),
+                    i.getAsistio(),
+                    i.getFechaInscripcion()
+            );
+        });
 
-        assertNotNull(inscripcionService.inscribir(1L, 20L, new InscripcionRequestDTO("ASISTIRE")));
+        InscripcionResponseDTO res = inscripcionService.inscribir(1L, 20L, new InscripcionRequestDTO("ASISTIRE"));
+        assertNotNull(res);
+        assertEquals(50L, res.id());
+        assertEquals("ASISTIRE", res.tipo());
         verify(inscripcionRepository).save(any(Inscripcion.class));
     }
 
