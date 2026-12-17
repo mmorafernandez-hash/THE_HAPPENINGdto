@@ -1,0 +1,32 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/eventos/1?usuarioId=2
+method: PUT
+queryParams:
+  usuarioId: "2"
+body:
+  type: json
+  content: "{\r
+
+    \  \"titulo\": \"Jornada Spring aro y Docker\",\r
+
+    \  \"descripcion\": \"Taller práctico para estudiantes de ciclos\",\r
+
+    \  \"imagenUrl\": null,\r
+
+    \  \"inicio\": \"2026-12-15T16:00:00\",\r
+
+    \  \"fin\": \"2026-12-15T18:00:00\",\r
+
+    \  \"cierreInscripcion\": \"2026-12-14T23:59:00\",\r
+
+    \  \"aforo\": 30,\r
+
+    \  \"categoriaId\": 1,\r
+
+    \  \"lugarId\": 2,\r
+
+    \  \"cursoIds\": []\r
+
+    }"
+order: 5000

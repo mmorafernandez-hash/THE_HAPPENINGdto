@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/lugares
+method: GET
+queryParams:
+  - key: usuarioId
+    value: "1"
+    disabled: true
+    description: ""
+  - key: esAdmin
+    value: "true"
+    disabled: true
+    description: ""
+order: 8000

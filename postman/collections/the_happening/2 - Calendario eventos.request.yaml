@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/eventos/calendario?mes=10&anio=2026
+method: GET
+queryParams:
+  - key: mes
+    value: "10"
+    disabled: false
+    description: ""
+  - key: anio
+    value: "2026"
+    disabled: false
+    description: ""
+order: 2000

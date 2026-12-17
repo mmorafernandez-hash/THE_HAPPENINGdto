@@ -1,0 +1,17 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/eventos/6/publicar?usuarioId=1&esAdmin=true
+method: PATCH
+queryParams:
+  - key: usuarioId
+    value: "1"
+    disabled: false
+    description: ""
+  - key: esAdmin
+    value: "true"
+    disabled: false
+    description: ""
+body:
+  type: json
+  content: ""
+order: 6000
